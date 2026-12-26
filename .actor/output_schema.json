@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Domain Enricher Output",
+  "description": "Enriched company contact records, detected tech stacks, DNS MX/SPF/DMARC deliverability intelligence, and run summary.",
+  "type": "object",
+  "properties": {
+    "enrichedDomains": {
+      "type": "string",
+      "title": "Enriched domains",
+      "description": "Default dataset containing one structured enrichment row per reachable domain.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary & skipped domains",
+      "description": "JSON summary with total domains processed, billed count, and skipped/dead/SSRF-blocked telemetry.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

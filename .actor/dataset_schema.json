@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "domain": { "type": "string", "description": "Normalized root hostname (e.g. stripe.com)." },
+      "finalUrl": { "type": "string", "description": "Final resolved homepage URL after redirects." },
+      "statusCode": { "type": ["integer", "null"], "description": "HTTP status code of homepage response." },
+      "companyName": { "type": "string", "description": "Extracted brand or page title." },
+      "description": { "type": "string", "description": "Meta description summary of the business." },
+      "primaryEmail": { "type": ["string", "null"], "description": "Highest-priority same-domain or public contact email." },
+      "emails": { "type": "array", "items": { "type": "string" }, "description": "All deduplicated public emails ranked with same-domain emails first." },
+      "phones": { "type": "array", "items": { "type": "string" }, "description": "Extracted public telephone numbers." },
+      "linkedin": { "type": ["string", "null"], "description": "Company LinkedIn URL if found." },
+      "twitter": { "type": ["string", "null"], "description": "Company X/Twitter profile URL if found." },
+      "github": { "type": ["string", "null"], "description": "Organization GitHub URL if found." },
+      "socials": { "type": "object", "description": "Map of all discovered social profile URLs." },
+      "contactPageUrl": { "type": ["string", "null"], "description": "Discovered contact or support page URL." },
+      "techStack": { "type": "array", "items": { "type": "string" }, "description": "Detected CMS, ecommerce, framework, CDN, payment, analytics, and support tools." },
+      "emailProvider": { "type": ["string", "null"], "description": "Email hosting provider inferred from DNS MX records." },
+      "hasValidMx": { "type": ["boolean", "null"], "description": "Whether live MX records exist for receiving email." },
+      "hasSpf": { "type": ["boolean", "null"], "description": "Whether an SPF TXT record is configured." },
+      "hasDmarc": { "type": ["boolean", "null"], "description": "Whether a DMARC TXT record is configured." },
+      "deliverabilityGrade": { "type": ["string", "null"], "description": "Email DNS hygiene grade (A, B, C, or F)." },
+      "pagesCrawled": { "type": "integer", "description": "Number of public pages fetched for this domain." },
+      "enrichedAt": { "type": "string", "description": "ISO-8601 UTC timestamp of enrichment." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Enriched B2B Domains",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyName",
+          "primaryEmail",
+          "emails",
+          "phones",
+          "linkedin",
+          "github",
+          "techStack",
+          "emailProvider",
+          "deliverabilityGrade",
+          "contactPageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "primaryEmail": { "label": "Primary Email", "format": "text" },
+          "emails": { "label": "All Emails", "format": "array" },
+          "phones": { "label": "Phones", "format": "array" },
+          "linkedin": { "label": "LinkedIn", "format": "link" },
+          "github": { "label": "GitHub", "format": "link" },
+          "techStack": { "label": "Tech Stack", "format": "array" },
+          "emailProvider": { "label": "Mail Provider", "format": "text" },
+          "deliverabilityGrade": { "label": "DNS Grade", "format": "text" },
+          "contactPageUrl": { "label": "Contact Page", "format": "link" }
+        }
+      }
+    }
+  }
+}

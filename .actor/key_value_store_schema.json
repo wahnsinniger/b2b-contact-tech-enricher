@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "B2B Domain Enricher Key-Value Store",
+  "collections": {
+    "summaries": {
+      "title": "Run Summaries",
+      "description": "Aggregated telemetry including enriched count, skipped dead domains, and SSRF blocks.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

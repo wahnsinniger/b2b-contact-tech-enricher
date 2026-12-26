@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-contact-tech-enricher",
+  "title": "B2B Website Contact, Tech Stack & Email MX Enricher",
+  "description": "Zero-browser B2B domain enricher for Clay, n8n, Smartlead & MCP agents. Extracts public emails, phones, social links, 30+ tech signals, and live MX/SPF/DMARC deliverability in <256MB RAM. $0 on dead domains.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

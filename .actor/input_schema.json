@@ -1,0 +1,57 @@
+{
+  "title": "B2B Contact, Tech Stack & Email MX Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains, URLs, or Emails",
+      "type": "array",
+      "description": "List of company domains (e.g. stripe.com), URLs (https://apify.com), or email addresses (sales@linear.app). Duplicates are automatically merged.",
+      "editor": "stringList",
+      "default": ["stripe.com", "apify.com", "linear.app"]
+    },
+    "maxSubpagesPerDomain": {
+      "title": "Max Contact/About Subpages per Domain",
+      "type": "integer",
+      "description": "How many high-signal subpages (/contact, /about, /team, /imprint) to crawl per domain in addition to the homepage.",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 2
+    },
+    "checkDnsDeliverability": {
+      "title": "Run Live DNS MX / SPF / DMARC Check",
+      "type": "boolean",
+      "description": "Query live DNS MX, SPF, and DMARC records to detect email provider (Google Workspace, Microsoft 365, etc.) and deliverability grade.",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check each domain's robots.txt before crawling subpages.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrent Domains",
+      "type": "integer",
+      "description": "Number of domains enriched in parallel.",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 5
+    },
+    "requestTimeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP fetch timeout in milliseconds for each page.",
+      "minimum": 2000,
+      "maximum": 25000,
+      "default": 10000
+    },
+    "onlyReturnReachable": {
+      "title": "Skip Unreachable / Dead Domains ($0 Charged)",
+      "type": "boolean",
+      "description": "When enabled, dead/unreachable/SSRF-blocked domains are logged in RUN_SUMMARY and NOT billed.",
+      "default": true
+    }
+  },
+  "required": ["domains"]
+}
